@@ -826,6 +826,20 @@ measurement takes on a maintenance cost that nobody can see going unpaid, which 
 argument for keeping comments short and for putting the measurements that explain a decision
 in a document like this one instead.
 
+### A CV change is drafted beside `cv/cv.html`, never in it
+
+`cv/cv.html` is the source of the PDF that is live on the site. Both builds come from it: the public `/cv.pdf` and the private phone-bearing variants, through `cv/build-pdf.mjs`.
+
+On 2026-12-11 another agent rewrote it in place. The rewrite cut a third of the words, and 43 of the cuts removed real facts: the audit and modernization of three codebases, the FBA sales figure, and the reasoning behind design decisions. The comparison that caught this only worked because the old version was still at git `HEAD`.
+
+The rule that came out of it:
+1. Draft any CV change in a separate file in `cv/`.
+2. Diff it against `cv/cv.html` line by line, and justify every removed fact.
+3. Render both PDFs and compare page fill.
+4. Only then copy the draft into `cv/cv.html`.
+
+A cut is justified only when the line is wrong, unsupported by the projects repository, or repeated elsewhere on the page. Two A4 pages is the budget, not a target to come in under.
+
 ---
 
 ## 9. Repository map
