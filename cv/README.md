@@ -458,6 +458,18 @@ was kept and rejected is in `status.md`. The rules that came out of it:
 - **The phone number never enters `cv/cv.html`.** Pasting a full CV into a chat or an AI
   rewrite can carry it back in.
 
+### Rules changed on 2026-12-12
+
+Ibtisam reviewed the rewrite segment by segment before it was copied into `cv/cv.html`. Where this differs from the rules above, this is newer:
+
+- The Experience title is "Independent Projects", not "Independent Infrastructure Lab". The summary says the work was done through independent projects and labs.
+- The Kubernetes cluster was self-managed `kubeadm` on iximiuz microVMs. Do not write "bare-metal".
+- Experience bullets may wrap to two lines.
+- Lines are justified, and SilverStack is forced to open page 2 (`.new-page`). Both pages are full, so any added line makes a third page.
+- CKS stays off until it is earned.
+- The Amazon role stays short: "Amazon Virtual Assistant", no team size, client count or figures. It only shows what came before DevOps and how the move was funded (Ibtisam, 12 Dec 2026).
+- Plain verbs only. "Operated", "Enforced", "Standardized" and "Architected" read as production ownership that does not exist.
+
 ## Keep the public CV wide
 
 With no employment history to anchor a specialisation, narrowing the public document
