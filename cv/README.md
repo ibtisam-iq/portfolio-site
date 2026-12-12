@@ -476,6 +476,8 @@ Ibtisam reviewed the rewrite segment by segment before it was copied into `cv/cv
 
 There are two junior files. `cv/cv-junior.html` is one page with six project entries (pipelines and deployment are separate); `cv/cv-junior-two-page.html` keeps the fuller write-up. Both are private.
 
+`cv/cv-associate.html` is `cv/cv-junior.html` with only the title and headline changed. Edit both together; `diff cv/cv-junior.html cv/cv-associate.html` should show two lines.
+
 ## Keep the public CV wide
 
 With no employment history to anchor a specialisation, narrowing the public document

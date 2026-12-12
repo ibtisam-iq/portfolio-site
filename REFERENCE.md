@@ -851,6 +851,7 @@ There are two CV source files. Each is a single HTML file; the PDF is made from 
 | `cv/cv.html` | General CV | 2 | public `/cv.pdf`, and a private link with the phone |
 | `cv/cv-junior.html` | Junior and Associate DevOps | 1 | private link only |
 | `cv/cv-junior-two-page.html` | the fuller junior version | 2 | private link only |
+| `cv/cv-associate.html` | the one-page junior CV with an Associate headline | 1 | private link only |
 
 The only other change is one new entry, `junior`, in the list called `VARIANTS` in `cv/build-pdf.mjs`. It has no `alsoPublic`, so no public copy is made.
 
