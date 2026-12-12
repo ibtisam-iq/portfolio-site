@@ -842,6 +842,46 @@ A cut is justified only when the line is wrong, unsupported by the projects repo
 
 ---
 
+### The one-page junior CV, and how to work with it
+
+There are two CV source files. Each is a single HTML file; the PDF is made from it.
+
+| File | What it is | Pages | Who can get it |
+|---|---|---|---|
+| `cv/cv.html` | General CV | 2 | public `/cv.pdf`, and a private link with the phone |
+| `cv/cv-junior.html` | Junior and Associate DevOps | 1 | private link only |
+| `cv/cv-junior-two-page.html` | the fuller junior version | 2 | private link only |
+
+The only other change is one new entry, `junior`, in the list called `VARIANTS` in `cv/build-pdf.mjs`. It has no `alsoPublic`, so no public copy is made.
+
+**Build and get the links** (run in the repository folder):
+
+```bash
+npm run cv
+```
+
+It prints one private link per CV. Those links work on the website after the change is committed and pushed.
+
+**Look at the junior PDF locally:**
+
+```bash
+open public/cv/junior-*/*.pdf
+```
+
+**Change some wording:** open the file in any editor, change only the text between tags such as `<li>` and `</li>`, save, run `npm run cv`, and open the PDF. To check the length:
+
+```bash
+pdfinfo public/cv/junior-*/*.pdf | grep Pages
+```
+
+The one-page file must say 1.
+
+**Undo, before committing:** `git checkout cv/build-pdf.mjs && rm cv/cv-junior.html`.
+
+"Private" means the PDF link is unlisted. The HTML source is in a public repository and anyone browsing it can read it; the phone number is not in it.
+
+---
+
 ## 9. Repository map
 
 ```

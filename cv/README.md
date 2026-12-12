@@ -470,6 +470,12 @@ Ibtisam reviewed the rewrite segment by segment before it was copied into `cv/cv
 - The Amazon role stays short: "Amazon Virtual Assistant", no team size, client count or figures. It only shows what came before DevOps and how the move was funded (Ibtisam, 12 Dec 2026).
 - Plain verbs only. "Operated", "Enforced", "Standardized" and "Architected" read as production ownership that does not exist.
 
+### The one-page junior variant (2026-12-12)
+
+`cv/cv-junior.html` is registered in `VARIANTS` with no `alsoPublic`. The two-page and section-order rules above are for `cv/cv.html`. This one says nothing the general CV does not. Project choice and bullet count follow importance, not a quota: core projects (microservices GitOps, DevSecOps CI, SilverStack) get the bullets their architecture needs, lesser ones two or three; AWS static hosting is left out. Keep every design decision, drop internals. Two pages are allowed (Ibtisam, 12 Dec 2026).
+
+There are two junior files. `cv/cv-junior.html` is one page with six project entries (pipelines and deployment are separate); `cv/cv-junior-two-page.html` keeps the fuller write-up. Both are private.
+
 ## Keep the public CV wide
 
 With no employment history to anchor a specialisation, narrowing the public document
