@@ -26,6 +26,8 @@ const VARIANTS = [
   { id: 'general', file: 'cv.html', alsoPublic: true },
   // One page, for 0-2 year roles. Private link only.
   { id: 'junior', file: 'cv-junior.html' },
+  // The junior CV with an Associate headline. Change both files together.
+  { id: 'associate', file: 'cv-associate.html' },
   // The fuller junior version, up to two pages. Private link only.
   { id: 'junior-two-page', file: 'cv-junior-two-page.html' },
 
