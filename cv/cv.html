@@ -305,104 +305,95 @@
 <div class="section">
   <div class="section-title">Projects</div>
 
-  <div class="project">
-    <div class="project-header">
-      <span class="project-title">Microservices GitOps on Amazon EKS</span>
-      <span class="project-tech">Terraform, EKS, ArgoCD, Gateway API, HTTPRoutes, ExternalDNS, HPA, ACM, EBS CSI, Prometheus, Elastic Stack</span>
+  <div class="entry">
+    <div class="entry-header">
+      <span class="entry-title"><a href="https://projects.ibtisam-iq.com/microservices-demo">Microservices GitOps on Amazon EKS</a></span>
     </div>
-    <ul>
-      <li>Deployed 10 microservices on Amazon EKS using modular Terraform (VPC, bastion, self-managed ASGs) and 3 GitHub Actions CI pipelines with dynamic matrix dispatch; built monorepo CI with per-service change detection so only affected services rebuild and one failure never blocks the rest.</li>
-      <li>Automated GitOps delivery: CI pushes images to GHCR, ArgoCD Image Updater detects new SHA-256 digests and triggers EKS rollouts with zero manual intervention, using Kustomize overlays to inject custom Gateway API manifests while keeping the upstream Helm chart unmodified.</li>
-      <li>Configured Gateway API routing with a shared ALB across 5 HTTPRoutes, ExternalDNS for automatic Route 53 record creation, and HPA for CPU-based autoscaling via Metrics Server.</li>
-      <li>Provisioned an ACM wildcard certificate for TLS and configured the EBS CSI driver with gp3 StorageClass for Elasticsearch PVCs; ran observability independently of the app via kube-prometheus-stack (Slack alerts through AlertManager) and Elastic Stack across a 4-node cluster.</li>
+    <div class="project-tech">Terraform · EKS · GitHub Actions · ArgoCD · Gateway API · ExternalDNS · HPA · EBS CSI · Prometheus · Elastic Stack</div>
+    <ul class="bullets">
+      <li>Provisioned a 4-node Amazon EKS cluster (VPC, bastion, self-managed ASGs) with modular Terraform to run Google's Online Boutique, an upstream 10-service app, with 5 Gateway API HTTPRoutes on a shared ALB, ExternalDNS on Route 53, and an ACM wildcard certificate.</li>
+      <li>Built matrix GitHub Actions CI for the monorepo with change detection that builds and Trivy-scans only changed services, plus a Helm chart release workflow. ArgoCD Image Updater tracked GHCR SHA-256 digests, not timestamps (BuildKit epoch handling), patching the ArgoCD Application to roll out on EKS with no Git write-back. Kustomize overlays added Gateway API manifests, keeping the upstream Helm chart unmodified.</li>
+      <li>Configured HPA (Metrics Server) and an EBS CSI gp3 StorageClass for Elasticsearch PVCs; ran observability (<span style="white-space:nowrap">kube-prometheus-stack</span> with Alertmanager Slack alerts, Elastic Stack) separately from the app, ArgoCD, and CI.</li>
     </ul>
   </div>
-
-  <div class="project">
-    <div class="project-header">
-      <span class="project-title">SilverStack: Self-Hosted CI/CD Platform</span>
-      <span class="project-tech">systemd, Docker, Jenkins, SonarQube, Nexus, Cloudflare Tunnel, Nginx, GHCR</span>
+  <div class="entry">
+    <div class="entry-header">
+      <span class="entry-title"><a href="https://projects.ibtisam-iq.com/devsecops-pipeline-engineering">DevSecOps CI Pipelines</a></span>
     </div>
-    <ul>
-      <li>Built a self-hosted CI/CD platform (Jenkins, SonarQube, Nexus) on microVMs with 5 custom OCI rootfs images, each using systemd as PID 1 for runtime provisioning at boot and independently launchable as a public playground on iximiuz Labs.</li>
-      <li>Configured Nginx as a reverse proxy with a build-time parameterized upstream port, /health readiness endpoint, and hardened security headers (X-Frame-Options, X-Content-Type-Options, Referrer-Policy); automated image CI on GitHub Actions to parse configs and verify systemd wiring before every push to GHCR.</li>
-      <li>Configured outbound-only Cloudflare Tunnels to expose services on custom domains without public IPs, bypassing Carrier-Grade NAT (CGNAT); enforced security via strict sudoers profiles, daemon user isolation, pinned binary versions, and SHA256 checksum verification on all downloads.</li>
+    <div class="project-tech">Jenkins · GitHub Actions · Trivy · SonarQube · Nexus · JaCoCo · Cobertura · Bandit · pip-audit · npm audit · ESLint</div>
+    <ul class="bullets">
+      <li>Built one CI stage order for Java, Python, and Node.js (14, 16, and 21 stages) on both Jenkins and GitHub Actions, after validating builds locally (Maven, Webpack, pytest against MySQL/PostgreSQL).</li>
+      <li>Tagged images with a semantic version, 7-character Git SHA, and build number across GHCR, Docker Hub, and Nexus; kept CI and CD separate: pipelines commit only the immutable tag to the CD repo, and none has kubectl access to a cluster.</li>
+      <li>Ran SAST and linting (Bandit, ESLint), dependency scanning (pip-audit, npm audit, Trivy filesystem scan for Java), and SonarQube quality gates fed by JaCoCo, Cobertura, and LCOV coverage.</li>
+      <li>Split Trivy image scanning by fix owner: Python and Node.js builds fail on CRITICAL library CVEs, while OS CVEs stay advisory, so distro patching never blocks builds. For the inherited Java code, GitHub Actions reports CVEs without blocking.</li>
     </ul>
   </div>
-
-  <div class="project">
-    <div class="project-header">
-      <span class="project-title">DevSecOps CI Pipelines</span>
-      <span class="project-tech">Jenkins, GitHub Actions, Trivy, SonarQube, GHCR, Docker Hub, Nexus, JaCoCo, Cobertura</span>
+  <div class="entry new-page">
+    <div class="entry-header">
+      <span class="entry-title"><a href="https://projects.ibtisam-iq.com/silverstack-cicd-platform">SilverStack: Self-Hosted CI/CD Stack</a></span>
     </div>
-    <ul>
-      <li>Validated each application's build and test cycle locally (Maven, Webpack, pytest against real databases) before automating; built one CI pipeline contract for 3 codebases at 14, 16, and 21 stages (Java, Python, Node.js) and implemented it twice, on Jenkins and GitHub Actions, to prove tool-agnostic design.</li>
-      <li>Integrated language-specific scanning (Bandit and pip-audit for Python, npm audit and ESLint for Node.js, Trivy filesystem scan for Java) with 3-pass Trivy gating: library CVEs hard-fail on CRITICAL, OS CVEs run advisory-only to avoid false blocks from noise.</li>
-      <li>Tagged every image with semantic version, 7-character Git SHA, and CI build number (no floating 'latest' tags), publishing to GHCR, Docker Hub, and Nexus simultaneously; ran CI tests against in-memory databases (SQLite for Python) while still generating JaCoCo and Cobertura coverage reports for SonarQube quality gates.</li>
-      <li>Enforced strict CI/CD separation: pipelines commit image SHAs to the CD repository. No pipeline has kubectl access to any cluster.</li>
+    <div class="project-tech">systemd · Docker · Jenkins · SonarQube · Nexus · Nginx · Cloudflare Tunnel · GitHub Actions · GHCR</div>
+    <ul class="bullets">
+      <li>Built a self-hosted Jenkins, SonarQube, and Nexus CI/CD stack on microVMs from 5 custom OCI rootfs images with systemd as PID 1, each launchable as a playground on iximiuz Labs.</li>
+      <li>Automated image builds on GitHub Actions that check binaries, directories, systemd unit wiring, and nginx -t, pushing only passing images to GHCR.</li>
+      <li>Ran services as isolated daemon users with strict sudoers and systemd auto-restart, behind Nginx reverse proxies (/health readiness, Jenkins security headers) on custom domains via outbound-only Cloudflare Tunnels past Carrier-Grade NAT (CGNAT).</li>
     </ul>
   </div>
-
-  <div class="project">
-    <div class="project-header">
-      <span class="project-title">Multi-Environment Deployment: Bare-Metal to Amazon EKS</span>
-      <span class="project-tech">Helmfile, kubeadm, EKS, IRSA, DynamoDB, SQS, Lambda, SNS, ElastiCache, CloudFormation</span>
+  <div class="entry">
+    <div class="entry-header">
+      <span class="entry-title"><a href="https://projects.ibtisam-iq.com/retail-store-sample-app">Self-Managed kubeadm to Amazon EKS Portability</a></span>
     </div>
-    <ul>
-      <li>Deployed 5 microservices across bare-metal Kubernetes (kubeadm) and Amazon EKS, keeping upstream Helm charts unmodified and swapping DynamoDB, SQS, and ElastiCache for containerized RabbitMQ and Redis on bare metal; wrote 3 Helmfile configurations with dependency sequencing so databases and brokers provision before application services.</li>
-      <li>Created self-managed CloudFormation worker nodes to bypass KodeKloud lab SCP restrictions on EKS managed node groups. Configured IRSA to bind services to DynamoDB and a serverless event pipeline (SQS, Lambda, SNS).</li>
-      <li>Deployed Fluent Bit to stream logs to CloudWatch Container Insights; set up an ALB Ingress Group to share a single load balancer across the UI, Prometheus, and Grafana.</li>
+    <div class="project-tech">kubeadm · EKS · Helmfile · IRSA · eksctl · CloudFormation · DynamoDB · SQS · Lambda · SNS · Fluent Bit · CloudWatch</div>
+    <ul class="bullets">
+      <li>Created the EKS control plane with eksctl and self-managed worker nodes (CloudFormation), because KodeKloud lab SCPs blocked managed node groups; configured IRSA for DynamoDB and a serverless SQS, Lambda, and SNS pipeline.</li>
+      <li>Deployed AWS's retail store demo (5 upstream microservices), with unmodified Helm charts and 3 dependency-ordered Helmfile configs, to Amazon EKS and a kubeadm cluster on microVMs (my own bootstrap script), where values overrides replaced DynamoDB, SQS, ElastiCache, and ALB Ingress with DynamoDB Local, RabbitMQ, Redis, and NodePort.</li>
+      <li>Streamed logs through Fluent Bit to CloudWatch Container Insights and shared one ALB across the UI, Prometheus, and Grafana via an AWS Load Balancer Controller Ingress Group.</li>
     </ul>
   </div>
-
-  <div class="project">
-    <div class="project-header">
-      <span class="project-title">Polyglot Application Modernization Across 4 Compute Models</span>
-      <span class="project-tech">Java, Spring Boot, Python, Flask, Gunicorn, Node.js, Express, React, Docker, Kustomize, kubeadm, EKS, ECS, EC2</span>
+  <div class="entry">
+    <div class="entry-header">
+      <span class="entry-title"><a href="https://debugbox.ibtisam-iq.com/latest/">DebugBox: Open-Source Kubernetes Diagnostics Toolkit</a></span>
     </div>
-    <ul>
-      <li>Audited and modernized 3 existing codebases (Java Spring Boot 3.4, Python Flask, Node.js Express): upgraded frameworks, pinned dependencies, externalized all config to environment variables, and injected container health endpoints.</li>
-      <li>Refactored the Node.js app from 2-tier to 3-tier architecture (Nginx serving React, proxying API to Express). Built multi-stage Dockerfiles for each stack; validated every build on bare metal before containerizing.</li>
-      <li>Debugged environment-specific edge cases across all 3 stacks (python-dotenv URL truncation, PostgreSQL 15+ schema-level grants, JDBC URL quoting in shell scripts); kept the Flask app as a single-container Gunicorn deployment instead of forcing a microservice split, matching the architecture to the application, not the trend.</li>
-      <li>Deployed all 3 applications across EC2, ECS Fargate, bare-metal Kubernetes (kubeadm), and Amazon EKS. Wrote Kustomize overlays sharing 80% of base manifests between environments.</li>
+    <div class="project-tech">Alpine Linux · Docker Buildx · Trivy · Hadolint · GitHub Actions · MkDocs · kubectx · kubens</div>
+    <ul class="bullets">
+      <li>Built an open-source Kubernetes debugging toolkit in 3 Alpine variants (15/47/91 MB; the smallest is 93% smaller than netshoot) with DNS/TLS helpers and, in the larger variants, kubectx/kubens, reaching 3,600+ Docker Hub pulls.</li>
+      <li>Automated multi-arch (amd64, arm64) builds on GitHub Actions with smoke tests, publishing to GHCR and Docker Hub, plus MkDocs docs on GitHub Pages and an iximiuz Labs tutorial covering all 3 variants.</li>
+      <li>Gated builds on Trivy HIGH/CRITICAL, linted with Hadolint (via Make), pinned the base image by digest, verified installs by SHA-256, used .packages lists and arch-aware scripts, and added CONTRIBUTING, CODE_OF_CONDUCT, and SECURITY files.</li>
     </ul>
   </div>
-
-  <div class="project">
-    <div class="project-header">
-      <span class="project-title">BankApp: Same Artifact Across EC2, ECS, and EKS</span>
-      <span class="project-tech">EC2, ECS Fargate, EKS, RDS, Gateway API, Kustomize, Docker</span>
+  <div class="entry">
+    <div class="entry-header">
+      <span class="entry-title"><a href="https://projects.ibtisam-iq.com/java-monolith">BankApp: Same Artifact Across EC2, ECS, and EKS</a></span>
     </div>
-    <ul>
-      <li>Deployed the same Java artifact (Spring Boot 3.4, Java 21) across EC2 Auto Scaling, ECS Fargate, and Amazon EKS to compare each compute model firsthand. All three share one VPC and RDS instance.</li>
-      <li>Decoupled the embedded database to Amazon RDS, reduced container image by 60% with multi-stage builds, and aligned JVM memory parameters with Kubernetes resource limits to prevent OOM kills.</li>
+    <div class="project-tech">Java 21 · Spring Boot 3.4 · Terraform · EC2 · ECS Fargate · EKS · RDS · Gateway API · Kustomize · Docker</div>
+    <ul class="bullets">
+      <li>Deployed one immutable artifact of an existing Java 21 / Spring Boot 3.4 banking app to EC2 Auto Scaling and ECS Fargate (AWS CLI, ECR) and to Amazon EKS (Terraform) to compare them.</li>
+      <li>Moved persistence to Amazon RDS, cut image size by 60% with multi-stage builds, and managed EKS manifests with Kustomize and Gateway API.</li>
+      <li>Configured health probes, rolling updates (maxUnavailable: 0), HPA, and non-root containers; sized the JVM heap to 75% of the container memory limit to prevent OOM kills.</li>
     </ul>
   </div>
-
-  <div class="project">
-    <div class="project-header">
-      <span class="project-title">DebugBox: Open-Source Kubernetes Diagnostics Toolkit</span>
-      <span class="project-tech">Alpine Linux, Docker Buildx, Trivy, Hadolint, GitHub Actions, MkDocs, kubectx, kubens</span>
+  <div class="entry">
+    <div class="entry-header">
+      <span class="entry-title"><a href="https://projects.ibtisam-iq.com/polyglot-monolith-deployment">Polyglot Application Modernization Across 4 Compute Models</a></span>
     </div>
-    <ul>
-      <li>Built an open-source Kubernetes debugging toolkit with 3 Alpine-based variants (15MB to 91MB); the smallest is 93% smaller than netshoot. Separated Dockerfiles (declarative) from installation scripts (procedural), with package lists in '.packages' files and complex installs using dedicated scripts with architecture detection and SHA256 verification.</li>
-      <li>Pre-loaded kubectx/kubens and custom bash functions (json(), yaml(), sniff-dns(), cert-check()) for faster debugging sessions; automated multi-arch builds (amd64, arm64) with Trivy gating on HIGH/CRITICAL findings, Hadolint linting, in-container smoke tests, and dual-registry publishing (GHCR + Docker Hub).</li>
-      <li>Published documentation via MkDocs and GitHub Pages. Wrote CONTRIBUTING.md, CODE_OF_CONDUCT.md, and SECURITY.md for open-source governance.</li>
+    <div class="project-tech">Java · Python (Flask, Gunicorn) · Node.js (Express, React) · Docker · Kustomize · EC2 · ECS · kubeadm · EKS · RDS</div>
+    <ul class="bullets">
+      <li>Deployed existing Java (Spring Boot 3.4.5, Java 21), Python 3.12 (Flask), and Node.js 22 (Express) applications across EC2, ECS Fargate, kubeadm, and EKS, with Kustomize overlays sharing 80%+ of base manifests across the Kubernetes targets.</li>
+      <li>Built multi-stage Dockerfiles with non-root backend images and health checks for 2-tier and 3-tier layouts (Nginx, React, Express); kept Flask as one Gunicorn container.</li>
+      <li>Added /health and /actuator/health readiness endpoints and moved config to environment variables (localhost, Compose DNS, Amazon RDS); upgraded frameworks, pinned dependencies, fixed python-dotenv, PostgreSQL 15+ grant, and JDBC URL bugs.</li>
     </ul>
   </div>
-
-  <div class="project">
-    <div class="project-header">
-      <span class="project-title">AWS Static Hosting with CloudFront OAC and Cross-Region Replication</span>
-      <span class="project-tech">S3, CloudFront, KMS, Route 53, CloudTrail, IAM, Glacier, OAC</span>
+  <div class="entry">
+    <div class="entry-header">
+      <span class="entry-title"><a href="https://projects.ibtisam-iq.com/aws-secure-static-hosting">Secure Global Website Hosting: CloudFront, KMS &amp; Cross-Region Replication</a></span>
     </div>
-    <ul>
-      <li>Built a zero-compute hosting architecture on AWS using CloudFront with Origin Access Control (OAC/SigV4) against a fully private S3 origin. Configured Custom Error Responses to handle SPA client-side routing.</li>
-      <li>Configured Cross-Region Replication (us-east-1 to us-west-2) with separate KMS Customer Managed Keys per region and S3 Bucket Keys to reduce KMS API costs; set up CloudTrail auditing across both regions and S3 Server Access Logs for HTTP telemetry, with Glacier lifecycle policies for versioned content.</li>
-      <li>Deployed on a personal AWS account and kept live for 7 days. Total cloud cost: $1.45 across CloudFront, S3 (3 buckets), CloudTrail, and KMS, covered by AWS Free Tier credits.</li>
+    <div class="project-tech">S3 · CloudFront OAC · KMS · Route 53 · CloudTrail · IAM · Glacier · AWS CLI · Bash</div>
+    <ul class="bullets">
+      <li>Hosted a production React site serverlessly with zero compute: CloudFront CDN, custom domain (ACM TLS, Route 53), and Origin Access Control (OAC, SigV4) to a private, KMS-encrypted S3 origin, with SPA error routing.</li>
+      <li>Set up Cross-Region Replication (us-east-1 to us-west-2) for regional data redundancy, with per-region KMS CMKs and S3 Bucket Keys to cut KMS costs.</li>
+      <li>Enabled S3 server access logs, primary-bucket CloudTrail data events, and a 30-day Glacier lifecycle for noncurrent versions.</li>
     </ul>
   </div>
-
 </div>
 
 <!-- EDUCATION & TRAINING -->
