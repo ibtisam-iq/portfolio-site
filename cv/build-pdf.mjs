@@ -24,6 +24,10 @@ const privateConfigPath = join(__dirname, 'private.local.json')
  */
 const VARIANTS = [
   { id: 'general', file: 'cv.html', alsoPublic: true },
+  // One page, for 0-2 year roles. Private link only.
+  { id: 'junior', file: 'cv-junior.html' },
+  // The fuller junior version, up to two pages. Private link only.
+  { id: 'junior-two-page', file: 'cv-junior-two-page.html' },
 
   // Uncomment once the HTML file exists; its `.subtitle` becomes the PDF filename.
   // { id: 'kubernetes', file: 'cv-kubernetes.html' },
