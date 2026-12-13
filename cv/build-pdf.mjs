@@ -28,6 +28,8 @@ const VARIANTS = [
   { id: 'junior', file: 'cv-junior.html' },
   // The junior CV with an Associate headline. Change both files together.
   { id: 'associate', file: 'cv-associate.html' },
+  // Cloud support roles. One page.
+  { id: 'cloud-support', file: 'cv-cloud-support.html' },
   // The fuller junior version, up to two pages. Private link only.
   { id: 'junior-two-page', file: 'cv-junior-two-page.html' },
 
