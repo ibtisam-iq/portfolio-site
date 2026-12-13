@@ -478,6 +478,8 @@ There are two junior files. `cv/cv-junior.html` is one page with six project ent
 
 `cv/cv-associate.html` is `cv/cv-junior.html` with only the title and headline changed. Edit both together; `diff cv/cv-junior.html cv/cv-associate.html` should show two lines.
 
+`cv/cv-cloud-support.html` is written for running and fixing systems, not building them: Linux, networking, monitoring and faults lead. One page, private link only.
+
 ## Keep the public CV wide
 
 With no employment history to anchor a specialisation, narrowing the public document
